@@ -1,96 +1,341 @@
+/* --- Global Variables and Base Reset (Dark Theme) --- */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --brand-color: #00bcd4; /* Cyan/Aqua - primary accent */
+  --accent-color: #ffeb3b; /* Yellow/Gold - secondary accent */
+  --neutral-bg: #212121; /* Dark Background */
+  --dark-text: #e0e0e0; /* Light text for dark background */
+  --header-bg: rgba(33, 33, 33, 0.95);
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* New Fonts */
+  --heading-font: "Poppins", sans-serif;
+  --body-font: "Poppins", sans-serif;
+  --mono-font: "Space Mono", monospace;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  font-family: var(--body-font);
+  line-height: 1.7;
+  color: var(--dark-text);
+  /* Dark, subtle gradient background */
+  background: linear-gradient(135deg, var(--neutral-bg) 0%, #1a1a1a 100%);
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* --- Header & Navigation --- */
+.header-section {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(0, 188, 212, 0.2);
 }
 
-#app {
-  max-width: 1280px;
+.navigation {
+  padding: 1rem 2rem;
+}
+
+.nav-container {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-area {
+  font-family: var(--mono-font);
+}
+
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--brand-color);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+}
+
+.menu-list {
+  display: flex;
+  list-style: none;
+  gap: 3rem;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-link {
+  text-decoration: none;
+  color: var(--dark-text);
+  font-weight: 400;
+  transition: color 0.3s ease;
+  font-family: var(--mono-font);
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  padding: 0 0 5px 0;
+}
+
+.menu-link:hover {
+  color: var(--accent-color);
+}
+
+/* Nav Animation: Spotlight Underline */
+.menu-link::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: var(--brand-color);
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.menu-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* --- Hero Section: Centered Layout --- */
+.hero-area {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-centered {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vanilla:hover {
-  filter: drop-shadow(0 0 2em #3178c6aa);
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+.hero-pattern-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0, 188, 212, 0.1) 0,
+    rgba(0, 188, 212, 0.1) 1px,
+    transparent 1px,
+    transparent 50px
+  );
+  background-size: 50px 50px;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.hero-content-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* Hexagon Avatar Styling */
+.hexagon-avatar {
+  position: relative;
+  width: 240px;
+  height: 208px;
+  margin: 0 auto;
+}
+
+.hexagon-shape {
+  width: 100%;
+  height: 100%;
+  background: var(--brand-color);
+  position: relative;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 4px solid var(--accent-color);
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.6);
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.hexagon-shape:hover {
+  transform: scale(1.05) rotate(0.01deg);
+  box-shadow: 0 0 50px var(--brand-color);
+}
+
+.avatar-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  transform: translate(-50%, -50%);
+  /* Slightly adjusted filter for the man's image */
+  filter: grayscale(90%) brightness(0.8);
+  transition: filter 0.5s ease;
+}
+
+.hexagon-shape:hover .avatar-img {
+  filter: grayscale(0%) brightness(1);
+}
+
+/* Hero Content */
+.hero-heading {
+  font-family: var(--heading-font);
+  font-size: 4.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-shadow: 0 0 10px rgba(0, 188, 212, 0.5), 0 0 20px rgba(0, 188, 212, 0.3);
+}
+
+.hero-subtext {
+  font-size: 1.4rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.8;
+  font-family: var(--body-font);
+  max-width: 700px;
+  color: var(--dark-text);
+  letter-spacing: 1px;
+}
+
+.hero-cta {
+  margin-top: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* --- Button Styling and Animation --- */
+.cta-link {
+  display: inline-block;
+  padding: 1.1rem 3rem;
+  background: var(--brand-color);
+  color: var(--neutral-bg);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: var(--mono-font);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.4);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Button Hover State */
+.cta-link:hover {
+  transform: scale(1.05);
+  background: var(--neutral-bg);
+  color: var(--accent-color);
+  box-shadow: 0 0 30px var(--accent-color);
+}
+
+/* Button Border Glow Effect */
+.cta-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 4px solid transparent;
+  border-radius: 4px;
+  background: linear-gradient(
+    45deg,
+    var(--brand-color),
+    var(--accent-color),
+    var(--brand-color)
+  );
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: glow-border 4s linear infinite;
+}
+
+.cta-link:hover::before {
+  opacity: 1;
+}
+
+@keyframes glow-border {
+  0% {
+    background-position: 0% 50%;
   }
-  a:hover {
-    color: #747bff;
+  50% {
+    background-position: 100% 50%;
   }
-  button {
-    background-color: #f9f9f9;
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .menu-list {
+    gap: 1.5rem;
+  }
+
+  .hero-heading {
+    font-size: 3rem;
+  }
+
+  .hero-subtext {
+    font-size: 1.1rem;
+  }
+
+  .hexagon-avatar {
+    width: 180px;
+    height: 156px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-text {
+    font-size: 1.4rem;
+  }
+
+  .menu-list {
+    gap: 0.8rem;
+  }
+
+  .menu-link {
+    font-size: 0.85rem;
+  }
+
+  .hero-heading {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtext {
+    font-size: 1rem;
+  }
+
+  .cta-link {
+    padding: 0.9rem 2rem;
   }
 }

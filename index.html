@@ -1,13 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>khatchapuridze</title>
+    <title>Chorgolashvili Portfolio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <header class="header-section">
+      <nav class="navigation">
+        <div class="nav-container">
+          <div class="logo-area">
+            <span class="logo-text">Chorgolashvili</span>
+          </div>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <a href="#home" class="menu-link">Home</a>
+            </li>
+            <li class="menu-item">
+              <a href="#about" class="menu-link">About</a>
+            </li>
+            <li class="menu-item">
+              <a href="#projects" class="menu-link">Projects</a>
+            </li>
+            <li class="menu-item">
+              <a href="#contact" class="menu-link">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <section id="home" class="hero-area">
+      <div class="hero-centered">
+        <div class="hero-pattern-bg"></div>
+        <div class="hero-content-center">
+          <div class="hexagon-avatar">
+            <div class="hexagon-shape">
+              <img
+                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fG1hbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500"
+                alt="Profile portrait"
+                class="avatar-img"
+              />
+            </div>
+          </div>
+          <h1 class="hero-heading">Hello, I'm Chorgolashvili</h1>
+          <p class="hero-subtext">
+            A passionate developer creating amazing web experiences
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="cta-link glow-button">
+              Get In Touch
+              <span class="sparkle"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
