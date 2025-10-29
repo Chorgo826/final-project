@@ -18,7 +18,7 @@
           <div class="logo-area">
             <span class="logo-text">Chorgolashvili</span>
           </div>
-          <ul class="menu-list">
+          <ul class="menu-list" id="mobile-menu">
             <li class="menu-item">
               <a href="#home" class="menu-link">Home</a>
             </li>
@@ -32,6 +32,11 @@
               <a href="#contact" class="menu-link">Contact</a>
             </li>
           </ul>
+          <div class="hamburger-menu" id="hamburger-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
         </div>
       </nav>
     </header>
@@ -62,7 +67,6 @@
         </div>
       </div>
     </section>
-    <!-- === About Section (Split Layout) === -->
     <section id="about" class="about-me-alt">
       <div class="about-wrapper">
         <div class="about-accent"></div>
@@ -83,7 +87,6 @@
       </div>
     </section>
 
-    <!-- === Projects Section (Masonry Layout) === -->
     <section id="projects" class="projects-alt">
       <div class="projects-alt-container">
         <h2 class="projects-alt-title">Featured Projects</h2>
@@ -195,9 +198,7 @@
           <span class="link-separator">•</span>
           <a href="#projects" class="footer-link">Projects</a>
           <span class="link-separator">•</span>
-          <a href="mailto:your.email@example.com" class="footer-link"
-            >your.email@example.com</a
-          >
+          <a href="#contact" class="footer-link">Contact</a>
         </div>
         <p class="copyright-text">
           &copy; <span id="current-year"></span> Chorgolashvili. All rights
@@ -205,12 +206,36 @@
         </p>
       </div>
     </footer>
+
     <script>
-      // Automatically set the current year for the copyright notice
-      document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+        // Set current year for the copyright notice
+        document.getElementById("current-year").textContent =
+          new Date().getFullYear();
+
+        // Hamburger Menu Logic
+        const hamburger = document.getElementById('hamburger-toggle');
+        const menuList = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        // Function to toggle the menu state
+        function toggleMenu() {
+            hamburger.classList.toggle('is-active');
+            menuList.classList.toggle('active');
+        }
+
+        // 1. Event listener for the hamburger icon
+        hamburger.addEventListener('click', toggleMenu);
+
+        // 2. Event listeners for menu links (to close menu after navigating)
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Only close if the menu is open (on mobile)
+                if (menuList.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
     </script>
-  </body>
-</html>
+    <script src="./src/script.js" />
   </body>
 </html>
