@@ -105,4 +105,62 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     applyParallax();
   }
+
+  // Fake contact send handler
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  if (form) {
+    const submitBtn = form.querySelector('.form-submit-btn');
+    const inputs = Array.from(form.querySelectorAll('input, textarea, button'));
+
+    const setLoading = (loading) => {
+      if (!submitBtn) return;
+      if (loading) {
+        submitBtn.classList.add('is-loading');
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.firstChild && (submitBtn.firstChild.nodeValue = 'Sending… ');
+      } else {
+        submitBtn.classList.remove('is-loading');
+        submitBtn.setAttribute('aria-busy', 'false');
+        submitBtn.firstChild && (submitBtn.firstChild.nodeValue = 'Send Message ');
+      }
+    };
+
+    const enableForm = (enabled) => {
+      inputs.forEach((el) => { el.disabled = !enabled; });
+    };
+
+    const showStatus = (msg, type = 'success') => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.remove('success', 'error');
+      statusEl.classList.add(type);
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // basic front-end validation
+      const name = form.name?.value?.trim();
+      const email = form.email?.value?.trim();
+      const message = form.message?.value?.trim();
+      if (!name || !email || !message) {
+        showStatus('Please fill in all fields.', 'error');
+        return;
+      }
+
+      showStatus('');
+      setLoading(true);
+      enableForm(false);
+
+      const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 800;
+      window.setTimeout(() => {
+        // Simulated success
+        setLoading(false);
+        enableForm(true);
+        form.reset();
+        showStatus('Thanks! Your message has been sent (simulated).', 'success');
+      }, delay);
+    });
+  }
 });
