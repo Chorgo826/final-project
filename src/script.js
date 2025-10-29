@@ -1,37 +1,108 @@
-    // Set current year for the copyright notice (already present in your full code)
-    document.getElementById("current-year").textContent =
-      new Date().getFullYear();
+document.addEventListener('DOMContentLoaded', () => {
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // ----------------------------------------------------
-    // START: Hamburger Menu Logic
-    // ----------------------------------------------------
+  // Hamburger Menu + ARIA sync (coexist with inline script safely)
+  const hamburger = document.getElementById('hamburger-toggle');
+  const menuList = document.getElementById('mobile-menu');
+  const menuLinks = document.querySelectorAll('.menu-link');
 
-    const hamburger = document.getElementById('hamburger-toggle');
-    const menuList = document.getElementById('mobile-menu');
-    const menuLinks = document.querySelectorAll('.menu-link');
+  if (hamburger && menuList) {
+    // Ensure ARIA reflects state even if another handler toggles classes
+    const syncAria = () => {
+      const expanded = hamburger.classList.contains('is-active');
+      hamburger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    };
 
-    // Function to toggle the 'is-active' class on the icon and the 'active' class on the menu
-    function toggleMenu() {
-        // Toggles the icon animation (bars turn into an 'X')
-        hamburger.classList.toggle('is-active'); 
-        // Toggles the menu visibility (slides the menu down/up)
-        menuList.classList.toggle('active'); 
-    }
+    // MutationObserver to react to class changes applied elsewhere
+    const observer = new MutationObserver(syncAria);
+    observer.observe(hamburger, { attributes: true, attributeFilter: ['class'] });
+    syncAria();
 
-    // 1. Event listener for the hamburger icon click
-    hamburger.addEventListener('click', toggleMenu);
-
-    // 2. Event listeners for menu links (to close menu after a link is clicked)
-    menuLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            // Check if the menu is currently open (has the 'active' class)
-            if (menuList.classList.contains('active')) {
-                // Close the menu by calling the toggle function again
-                toggleMenu();
-            }
-        });
+    // Keyboard accessibility
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hamburger.click();
+      }
     });
-    
-    // ----------------------------------------------------
-    // END: Hamburger Menu Logic
-    // ----------------------------------------------------
+
+    // Close menu on link click (defensive; inline script may already do this)
+    menuLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        if (menuList.classList.contains('active')) {
+          // Mirror inline toggle without redefining it
+          hamburger.classList.remove('is-active');
+          menuList.classList.remove('active');
+          syncAria();
+        }
+      });
+    });
+  }
+
+  // Reveal-on-scroll using IntersectionObserver
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if (revealEls.length) {
+    if (prefersReduced) {
+      revealEls.forEach((el) => el.classList.add('revealed'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+      );
+      revealEls.forEach((el, idx) => {
+        // Apply subtle stagger via delay classes
+        if (idx % 3 === 1) el.classList.add('delay-1');
+        if (idx % 3 === 2) el.classList.add('delay-2');
+        io.observe(el);
+      });
+    }
+  }
+
+  // Lightweight parallax for hero background and orbs (GPU-accelerated)
+  const heroPattern = document.querySelector('.hero-pattern-bg');
+  const orbA = document.querySelector('.orb-a');
+  const orbB = document.querySelector('.orb-b');
+  const orbC = document.querySelector('.orb-c');
+
+  if (!prefersReduced && (heroPattern || orbA || orbB || orbC)) {
+    let latestY = window.scrollY;
+    let ticking = false;
+
+    const applyParallax = () => {
+      const y = latestY;
+      const p = y * 0.08; // pattern slower
+      const o1 = y * 0.12;
+      const o2 = y * -0.10;
+      const o3 = y * 0.06;
+
+      if (heroPattern) {
+        heroPattern.style.transform = `translate3d(0, ${p}px, 0)`;
+      }
+      if (orbA) orbA.style.transform = `translate3d(0, ${o1}px, 0)`;
+      if (orbB) orbB.style.transform = `translate3d(0, ${o2}px, 0)`;
+      if (orbC) orbC.style.transform = `translate3d(0, ${o3}px, 0)`;
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      latestY = window.scrollY;
+      if (!ticking) {
+        window.requestAnimationFrame(applyParallax);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    applyParallax();
+  }
+});

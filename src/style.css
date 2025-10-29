@@ -27,6 +27,16 @@ body {
   min-height: 100vh;
 }
 
+/* Motion safety: honors user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* --- Header & Navigation --- */
 .header-section {
   position: fixed;
@@ -177,6 +187,7 @@ body {
     transparent 50px
   );
   background-size: 50px 50px;
+  will-change: transform;
 }
 
 .hero-content-center {
@@ -186,6 +197,35 @@ body {
   gap: 2.5rem;
   padding: 2rem;
 }
+
+/* Decorative floating orbs */
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.25;
+  background: radial-gradient(circle at 30% 30%, var(--brand-color), transparent 60%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.orb-a { top: 10%; left: 8%; animation: float-a 18s ease-in-out infinite; }
+.orb-b { bottom: 15%; right: 10%; animation: float-b 22s ease-in-out infinite; background: radial-gradient(circle at 70% 70%, var(--accent-color), transparent 60%); }
+.orb-c { top: 40%; right: 30%; animation: float-c 26s ease-in-out infinite; }
+
+@keyframes float-a { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(20px, -25px, 0); } }
+@keyframes float-b { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-30px, 20px, 0); } }
+@keyframes float-c { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(25px, 15px, 0); } }
 
 /* Hexagon Avatar Styling */
 .hexagon-avatar {
@@ -205,10 +245,12 @@ body {
   overflow: hidden;
   box-shadow: 0 0 30px rgba(0, 188, 212, 0.6);
   transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
 }
 
 .hexagon-shape:hover {
-  transform: scale(1.05) rotate(0.01deg);
+  transform: perspective(800px) rotateX(2deg) rotateY(-2deg) scale(1.05) rotate(0.01deg);
   box-shadow: 0 0 50px var(--brand-color);
 }
 
@@ -238,6 +280,7 @@ body {
   margin-bottom: 0.5rem;
   color: white;
   text-shadow: 0 0 10px rgba(0, 188, 212, 0.5), 0 0 20px rgba(0, 188, 212, 0.3);
+  will-change: transform, opacity;
 }
 
 .hero-subtext {
@@ -452,6 +495,7 @@ body {
   padding: 1.5rem;
   opacity: 0;
   transition: opacity 0.4s ease;
+  will-change: opacity;
 }
 
 .project-tile:hover .tile-overlay {
@@ -541,6 +585,16 @@ body {
 .contact-form textarea {
   resize: vertical;
 }
+
+/* === Reveal-on-scroll animations (GPU-accelerated) === */
+.reveal { opacity: 0; transform: translate3d(0, 20px, 0); }
+.revealed { opacity: 1; transform: translate3d(0, 0, 0); transition: transform 600ms cubic-bezier(.2,.6,.2,1), opacity 600ms cubic-bezier(.2,.6,.2,1); }
+.reveal.delay-1 { transition-delay: 120ms; }
+.reveal.delay-2 { transition-delay: 240ms; }
+.reveal.delay-3 { transition-delay: 360ms; }
+
+/* Slight hover lift for project tiles */
+.project-tile { will-change: transform, box-shadow; }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
