@@ -522,3 +522,142 @@ body {
     grid-row: span 1;
   }
 }
+
+/* === CONTACT SECTION STYLES === */
+.contact-area {
+  padding: 6rem 2rem;
+  background: var(--neutral-bg);
+}
+
+.contact-container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  font-family: var(--heading-font);
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+}
+
+.contact-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+  opacity: 0.8;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono-font);
+  color: var(--brand-color);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  padding: 1rem;
+  background: #2a2a2a; /* Slightly lighter dark background for contrast */
+  border: 1px solid rgba(0, 188, 212, 0.3);
+  border-radius: 6px;
+  color: var(--dark-text);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+.contact-form .form-submit-btn {
+  /* Inherits .cta-link and .glow-button styles */
+  margin-top: 1rem;
+  align-self: center;
+  max-width: 300px;
+}
+
+/* === FOOTER STYLES === */
+.main-footer {
+  background: #101010; /* Very dark/black for contrast */
+  padding: 2rem 2rem;
+  border-top: 1px solid rgba(0, 188, 212, 0.1);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-links {
+  margin-bottom: 1rem;
+}
+
+.footer-link {
+  color: var(--dark-text);
+  text-decoration: none;
+  font-family: var(--mono-font);
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+  padding: 0 0.5rem;
+}
+
+.footer-link:hover {
+  color: var(--brand-color);
+}
+
+.link-separator {
+  color: var(--brand-color);
+  opacity: 0.6;
+}
+
+.copyright-text {
+  font-size: 0.85rem;
+  color: rgba(224, 224, 224, 0.6);
+}
+
+/* Responsive adjustments for Contact Form */
+@media (max-width: 576px) {
+  .contact-title {
+    font-size: 2rem;
+  }
+  .contact-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .link-separator {
+    display: none;
+  }
+  .footer-link {
+    padding: 0;
+  }
+}
